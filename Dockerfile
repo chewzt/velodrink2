@@ -1,5 +1,7 @@
 FROM alpine:latest
-# 这一行：把原本存在你电脑里，且已经被你 push 到 GitHub 的文件直接复制进 Docker
+# 把文件复制进去
 COPY pocketbase /usr/local/bin/pocketbase
+# 给它赋予“可执行”的权限（最关键的一步！）
+RUN chmod +x /usr/local/bin/pocketbase
 EXPOSE 8090
 CMD ["pocketbase", "serve", "--http=0.0.0.0:8090"]
